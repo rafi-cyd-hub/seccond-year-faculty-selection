@@ -196,7 +196,16 @@ router.get('/export-selections-excel', (req, res) => {
       params.push(target_group);
     }
 
-    sql += ` ORDER BY stu.academic_year ASC, stu.section ASC, stu.reg_no ASC, sub.code ASC`;
+    sql += ` ORDER BY stu.academic_year ASC, stu.section ASC,
+      CASE
+        WHEN stu.academic_year = 2 AND stu.reg_no LIKE '25091A%' THEN 1
+        WHEN stu.academic_year = 2 AND stu.reg_no LIKE '26095A%' THEN 2
+        WHEN stu.academic_year = 2 AND stu.reg_no LIKE '24091A%' THEN 3
+        WHEN stu.reg_no LIKE '24091A%' THEN 1
+        WHEN stu.reg_no LIKE '25095A%' THEN 2
+        ELSE 4
+      END ASC,
+      stu.reg_no ASC, sub.code ASC`;
 
     const records = db.prepare(sql).all(...params);
 
@@ -367,7 +376,16 @@ router.get('/export-students-excel', (req, res) => {
       params.push(section);
     }
 
-    sql += ` ORDER BY s.academic_year ASC, s.section ASC, s.reg_no ASC`;
+    sql += ` ORDER BY s.academic_year ASC, s.section ASC,
+      CASE
+        WHEN s.academic_year = 2 AND s.reg_no LIKE '25091A%' THEN 1
+        WHEN s.academic_year = 2 AND s.reg_no LIKE '26095A%' THEN 2
+        WHEN s.academic_year = 2 AND s.reg_no LIKE '24091A%' THEN 3
+        WHEN s.reg_no LIKE '24091A%' THEN 1
+        WHEN s.reg_no LIKE '25095A%' THEN 2
+        ELSE 4
+      END ASC,
+      s.reg_no ASC`;
 
     const records = db.prepare(sql).all(...params);
 
@@ -437,7 +455,16 @@ router.get('/export-unselected-students-excel', (req, res) => {
       stuSql += ` AND s.section = ?`;
       params.push(section);
     }
-    stuSql += ` ORDER BY s.academic_year ASC, s.semester ASC, s.section ASC, s.reg_no ASC`;
+    stuSql += ` ORDER BY s.academic_year ASC, s.semester ASC, s.section ASC,
+      CASE
+        WHEN s.academic_year = 2 AND s.reg_no LIKE '25091A%' THEN 1
+        WHEN s.academic_year = 2 AND s.reg_no LIKE '26095A%' THEN 2
+        WHEN s.academic_year = 2 AND s.reg_no LIKE '24091A%' THEN 3
+        WHEN s.reg_no LIKE '24091A%' THEN 1
+        WHEN s.reg_no LIKE '25095A%' THEN 2
+        ELSE 4
+      END ASC,
+      s.reg_no ASC`;
     const allStudents = db.prepare(stuSql).all(...params);
 
     const activeSubjects = db.prepare(`

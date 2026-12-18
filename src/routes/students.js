@@ -68,7 +68,16 @@ router.get('/', requireAdmin, (req, res) => {
       params.push(status);
     }
 
-    sql += ` ORDER BY s.academic_year ASC, s.semester ASC, s.reg_no ASC`;
+    sql += ` ORDER BY s.academic_year ASC, s.semester ASC, s.section ASC,
+      CASE
+        WHEN s.academic_year = 2 AND s.reg_no LIKE '25091A%' THEN 1
+        WHEN s.academic_year = 2 AND s.reg_no LIKE '26095A%' THEN 2
+        WHEN s.academic_year = 2 AND s.reg_no LIKE '24091A%' THEN 3
+        WHEN s.reg_no LIKE '24091A%' THEN 1
+        WHEN s.reg_no LIKE '25095A%' THEN 2
+        ELSE 4
+      END ASC,
+      s.reg_no ASC`;
 
     const students = db.prepare(sql).all(...params);
 

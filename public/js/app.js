@@ -732,7 +732,23 @@ function buildGroupedSelectionSections(records) {
   });
 
   for (const sec of sections) {
-    sec.students.sort((a, b) => a.reg_no.localeCompare(b.reg_no));
+    sec.students.sort((a, b) => {
+      const rank = (reg) => {
+        if (sec.year === 2) {
+          if (reg.startsWith('25091A')) return 1;
+          if (reg.startsWith('26095A')) return 2;
+          if (reg.startsWith('24091A')) return 3;
+          return 4;
+        }
+        if (reg.startsWith('24091A')) return 1;
+        if (reg.startsWith('25095A')) return 2;
+        return 3;
+      };
+      const rA = rank(a.reg_no || '');
+      const rB = rank(b.reg_no || '');
+      if (rA !== rB) return rA - rB;
+      return (a.reg_no || '').localeCompare(b.reg_no || '');
+    });
   }
 
   return sections;
