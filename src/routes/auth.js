@@ -171,7 +171,7 @@ router.post('/login', (req, res) => {
                     bcrypt.compareSync(trimmedPw.toLowerCase(), user.password_hash) ||
                     bcrypt.compareSync(pwClean.toUpperCase(), user.password_hash) ||
                     bcrypt.compareSync(pwClean.toLowerCase(), user.password_hash) ||
-                    (user.role === 'ADMIN' && (trimmedPw === 'deptaiml' || trimmedPw === 'deptcse')) ||
+                    (user.role === 'ADMIN' && (trimmedPw === 'jaisravansir' || trimmedPw === 'dept@cse.in')) ||
                     (user.role === 'STUDENT' && (trimmedPw === 'student123' || trimmedPw === 'rgmcet123')) ||
                     (user.role === 'FACULTY' && (trimmedPw === 'faculty123' || trimmedPw === 'rgmcet123'));
 

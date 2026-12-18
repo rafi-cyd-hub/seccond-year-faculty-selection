@@ -259,16 +259,16 @@ function switchLoginRole(role) {
     helpText.innerHTML = 'Students log in with their Reg No or College Email (<span class="mono-font text-blue-600">regno@rgmcet.edu.in</span>). Password is your Reg No.';
   } else {
     labelUsername.textContent = 'Admin Email or Faculty Code / Email';
-    inputUsername.placeholder = 'e.g. cseaiml@rgmcet.edu.in or FAC001';
+    inputUsername.placeholder = 'e.g. cse@rgmcet.edu.in or FAC001';
     iconUsername.className = 'fa-solid fa-user-shield';
-    helpText.innerHTML = 'Administrators and Faculty sign in here. Faculty can use their Faculty Code or College Email (default password: <span class="mono-font text-blue-600">Faculty Code</span>).';
+    helpText.innerHTML = 'Administrators (<span class="mono-font text-blue-600">cse@rgmcet.edu.in</span>) and Faculty sign in here. Faculty can use their Faculty Code or College Email.';
   }
 }
 
 function fillAdminCredentials() {
   switchLoginRole('ADMIN');
-  document.getElementById('login-username').value = 'cseaiml@rgmcet.edu.in';
-  document.getElementById('login-password').value = 'deptaiml';
+  document.getElementById('login-username').value = 'cse@rgmcet.edu.in';
+  document.getElementById('login-password').value = 'jaisravansir';
 }
 
 async function handleLoginSubmit(e) {

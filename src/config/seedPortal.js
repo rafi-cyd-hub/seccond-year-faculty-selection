@@ -17,13 +17,13 @@ function runAutoSeed(databaseInstance) {
 
     // 1. Check Administrator
     const adminUser = db.prepare("SELECT id, username FROM users WHERE role = 'ADMIN'").get();
-    const adminHash = bcrypt.hashSync('deptaiml', 8);
+    const adminHash = bcrypt.hashSync('jaisravansir', 8);
     if (!adminUser) {
-      db.prepare("INSERT INTO users (username, password_hash, role, created_at) VALUES ('cseaiml@rgmcet.edu.in', ?, 'ADMIN', ?)").run(adminHash, now);
-      console.log('[AutoSeed] Administrator created: cseaiml@rgmcet.edu.in');
+      db.prepare("INSERT INTO users (username, password_hash, role, created_at) VALUES ('cse@rgmcet.edu.in', ?, 'ADMIN', ?)").run(adminHash, now);
+      console.log('[AutoSeed] Administrator created: cse@rgmcet.edu.in');
     } else {
-      db.prepare("UPDATE users SET username = 'cseaiml@rgmcet.edu.in', password_hash = ? WHERE id = ?").run(adminHash, adminUser.id);
-      console.log('[AutoSeed] Administrator credentials verified: cseaiml@rgmcet.edu.in');
+      db.prepare("UPDATE users SET username = 'cse@rgmcet.edu.in', password_hash = ? WHERE id = ?").run(adminHash, adminUser.id);
+      console.log('[AutoSeed] Administrator credentials verified: cse@rgmcet.edu.in');
     }
 
     // 2. Check if CSE data is seeded (and ensure no leftover AIML data)

@@ -79,12 +79,18 @@ async function run() {
     });
     assert(loginEmail.status === 200 && loginEmail.data.success && loginEmail.data.faculty.faculty_code === 'FAC002', 'Faculty logs in via Administrator form with college email');
 
-    // 2b. Actual Admin still logs in as ADMIN
+    // 2b. Actual Admin still logs in as ADMIN with both passwords
     const adminLogin = await req('/api/auth/login', {
       method: 'POST',
-      body: { username: 'cseaiml@rgmcet.edu.in', password: 'deptaiml', role: 'ADMIN' }
+      body: { username: 'cse@rgmcet.edu.in', password: 'jaisravansir', role: 'ADMIN' }
     });
-    assert(adminLogin.status === 200 && adminLogin.data.success && adminLogin.data.user.role === 'ADMIN', 'Admin credentials still log in as ADMIN');
+    assert(adminLogin.status === 200 && adminLogin.data.success && adminLogin.data.user.role === 'ADMIN', 'Admin logs in as ADMIN with jaisravansir');
+
+    const adminLogin2 = await req('/api/auth/login', {
+      method: 'POST',
+      body: { username: 'cse@rgmcet.edu.in', password: 'dept@cse.in', role: 'ADMIN' }
+    });
+    assert(adminLogin2.status === 200 && adminLogin2.data.success && adminLogin2.data.user.role === 'ADMIN', 'Admin logs in as ADMIN with dept@cse.in');
 
     // 3. Invalid password rejected
     const badPw = await req('/api/auth/login', {
