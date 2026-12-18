@@ -8,6 +8,7 @@
 
 const bcrypt = require('bcryptjs');
 const { seedCSEData } = require('../../scripts/seed_cse_data');
+const { seedYear2Students } = require('../../scripts/seed_year2_students');
 
 function runAutoSeed(databaseInstance) {
   const db = databaseInstance || require('./database').db;
@@ -34,6 +35,12 @@ function runAutoSeed(databaseInstance) {
       console.log(`[AutoSeed] Seeding CSE Department data (Current - Faculty: ${facCount}, Students: ${stuCount})...`);
       seedCSEData(db);
     } else {
+      // Ensure updated 422 Year 2 students (with DOB passwords & Group A/B) are synced on persistent volumes
+      const hasUpdatedY2 = db.prepare("SELECT id FROM students WHERE reg_no = '24091A05JT' AND academic_year = 2").get();
+      if (!hasUpdatedY2) {
+        console.log('[AutoSeed] Syncing updated 422 Year 2 CSE students (DOB passwords & Group A/B)...');
+        seedYear2Students(db);
+      }
       console.log(`[AutoSeed] CSE Department data verified: ${facCount} faculty, ${stuCount} students.`);
     }
 
