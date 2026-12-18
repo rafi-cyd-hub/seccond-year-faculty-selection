@@ -7,7 +7,7 @@
  */
 
 const bcrypt = require('bcryptjs');
-const { seedCSEData } = require('../../scripts/seed_cse_data');
+const { seedCSEData, syncCSEFaculty45 } = require('../../scripts/seed_cse_data');
 const { seedYear2Students } = require('../../scripts/seed_year2_students');
 
 function runAutoSeed(databaseInstance) {
@@ -31,17 +31,23 @@ function runAutoSeed(databaseInstance) {
     const facCount = db.prepare("SELECT count(*) as count FROM faculty").get().count;
     const stuCount = db.prepare("SELECT count(*) as count FROM students").get().count;
 
-    if (hasAimlFaculty || facCount < 52 || stuCount < 808) {
+    if (hasAimlFaculty || facCount < 45 || stuCount < 808) {
       console.log(`[AutoSeed] Seeding CSE Department data (Current - Faculty: ${facCount}, Students: ${stuCount})...`);
       seedCSEData(db);
     } else {
+      // Sync official 45 CSE faculty list if count/names differ (without touching students/subjects/rounds)
+      const hasFac45 = db.prepare("SELECT id FROM faculty WHERE faculty_code = 'FAC045' AND name = 'Ms. M. Shama Bhanu'").get();
+      if (facCount !== 45 || !hasFac45) {
+        syncCSEFaculty45(db);
+      }
       // Ensure updated 422 Year 2 students (with DOB passwords & Group A/B) are synced on persistent volumes
       const hasUpdatedY2 = db.prepare("SELECT id FROM students WHERE reg_no = '24091A05JT' AND academic_year = 2").get();
       if (!hasUpdatedY2) {
         console.log('[AutoSeed] Syncing updated 422 Year 2 CSE students (DOB passwords & Group A/B)...');
         seedYear2Students(db);
       }
-      console.log(`[AutoSeed] CSE Department data verified: ${facCount} faculty, ${stuCount} students.`);
+      const updatedFacCount = db.prepare("SELECT count(*) as count FROM faculty").get().count;
+      console.log(`[AutoSeed] CSE Department data verified: ${updatedFacCount} faculty, ${stuCount} students.`);
     }
 
     console.log('[AutoSeed] CSE Portal Ready.');
