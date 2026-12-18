@@ -5654,6 +5654,7 @@ function applySmtpPreset(type) {
     if (portEl) portEl.value = '443';
     if (secureEl) secureEl.checked = true;
     if (userEl) userEl.value = 'webhook';
+    if (passEl && !passEl.value) passEl.value = 'webhook';
   } else if (type === 'resend') {
     if (hostEl) hostEl.value = 'api.resend.com';
     if (portEl) portEl.value = '443';

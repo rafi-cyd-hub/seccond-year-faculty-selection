@@ -97,7 +97,8 @@ function getSmtpConfig() {
   const secure = dbSecure ? dbSecure === 'true' : (process.env.SMTP_SECURE === 'true' || port === 465);
   const from = dbFrom || process.env.SMTP_FROM || '"RGMCET Faculty Selection Portal" <no-reply@rgmcet.edu.in>';
 
-  const isConfigured = Boolean(host && user && pass);
+  const isWebhook = Boolean(host && (host.startsWith('https://') || host.includes('script.google.com')));
+  const isConfigured = isWebhook || Boolean(host && user && pass);
 
   return {
     isConfigured,
@@ -143,11 +144,22 @@ async function sendRawEmail({ to, subject, html }) {
 
   // 1. Webhook URL (e.g. Google Apps Script)
   if (config.host && (config.host.startsWith('https://') || config.host.includes('script.google.com'))) {
-    const res = await fetch(config.host, {
+    const response = await fetch(config.host, {
       method: 'POST',
+      redirect: 'follow',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ to, subject, html, fromName: 'RGMCET Faculty Selection Portal' })
-    }).then(r => r.json());
+    });
+    const text = await response.text();
+    let res = null;
+    try {
+      res = JSON.parse(text);
+    } catch (_) {
+      if (!response.ok) {
+        throw new Error(`Webhook HTTP ${response.status}: ${text.slice(0, 200)}`);
+      }
+      return { messageId: 'webhook-' + Date.now() };
+    }
     if (res && res.success === false) throw new Error(res.error || 'Webhook delivery failed');
     return { messageId: 'webhook-' + Date.now() };
   }
