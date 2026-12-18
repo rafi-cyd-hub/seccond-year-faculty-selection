@@ -180,7 +180,7 @@ router.post('/login', (req, res) => {
         ? 'Invalid admin username or password.'
         : (user.role === 'FACULTY'
           ? 'Invalid credentials. Default password is your Faculty Code.'
-          : 'Invalid credentials. Password is your Registration Number.');
+          : 'Invalid credentials. Password format is DD-MM-YYYY (Date of Birth).');
       return res.status(401).json({ 
         success: false, 
         message: msg 

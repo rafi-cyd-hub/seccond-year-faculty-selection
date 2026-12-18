@@ -241,6 +241,7 @@ function switchLoginRole(role) {
   const roleInput = document.getElementById('login-role');
   const labelUsername = document.getElementById('label-username');
   const inputUsername = document.getElementById('login-username');
+  const inputPassword = document.getElementById('login-password');
   const iconUsername = document.getElementById('icon-username');
   const helpText = document.getElementById('student-help-text');
 
@@ -254,12 +255,14 @@ function switchLoginRole(role) {
 
   if (role === 'STUDENT') {
     labelUsername.textContent = 'Registration Number or College Email';
-    inputUsername.placeholder = 'e.g. 24091A0501 or 24091a0501@rgmcet.edu.in';
+    inputUsername.placeholder = 'e.g. 25091A0501 or 25091a0501@rgmcet.edu.in';
+    if (inputPassword) inputPassword.placeholder = 'e.g. DD-MM-YYYY (21-12-2006)';
     iconUsername.className = 'fa-solid fa-id-card';
-    helpText.innerHTML = 'Students log in with their Reg No or College Email (<span class="mono-font text-blue-600">regno@rgmcet.edu.in</span>). Password is your Reg No.';
+    helpText.innerHTML = 'Students log in with their Reg No (e.g. <span class="mono-font text-blue-600">25091A0501</span>) or College Email (<span class="mono-font text-blue-600">25091a0501@rgmcet.edu.in</span>). Password format: <span class="mono-font text-blue-600">DD-MM-YYYY</span> (Date of Birth).';
   } else {
     labelUsername.textContent = 'Admin Email or Faculty Code / Email';
     inputUsername.placeholder = 'e.g. cse@rgmcet.edu.in or FAC001';
+    if (inputPassword) inputPassword.placeholder = 'Enter password';
     iconUsername.className = 'fa-solid fa-user-shield';
     helpText.innerHTML = 'Administrators (<span class="mono-font text-blue-600">cse@rgmcet.edu.in</span>) and Faculty sign in here. Faculty can use their Faculty Code or College Email.';
   }
